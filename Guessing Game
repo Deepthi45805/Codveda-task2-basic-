@@ -1,0 +1,53 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class GuessingGame {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        // Generate random number between 1 and 100
+        int randomNumber = rand.nextInt(100) + 1;
+
+        int maxAttempts = 5;
+        int attempts = 0;
+        boolean guessedCorrectly = false;
+
+        System.out.println("🎯 Welcome to the Number Guessing Game!");
+        System.out.println("Guess a number between 1 and 100");
+        System.out.println("You have " + maxAttempts + " attempts.\n");
+
+        // Game loop
+        while (attempts < maxAttempts) {
+
+            System.out.print("Enter your guess: ");
+            int userGuess = sc.nextInt();
+
+            attempts++;
+
+            if (userGuess == randomNumber) {
+                System.out.println("✅ Correct! You guessed the number in " + attempts + " attempts.");
+                guessedCorrectly = true;
+                break;
+            } 
+            else if (userGuess > randomNumber) {
+                System.out.println("📉 Too high!");
+            } 
+            else {
+                System.out.println("📈 Too low!");
+            }
+
+            System.out.println("Attempts left: " + (maxAttempts - attempts));
+        }
+
+        // If user fails
+        if (!guessedCorrectly) {
+            System.out.println("\n❌ You've used all attempts!");
+            System.out.println("The correct number was: " + randomNumber);
+        }
+
+        sc.close();
+    }
+}
